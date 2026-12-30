@@ -1,4 +1,4 @@
-# ace-gui
+# acepro-gui
 
 Host-side GUI for **Anycubic Color Engine (ACE)** multi-color units — one tool for both **ACE Pro (Gen1)** and **ACE 2 Pro (Gen2)**.
 
