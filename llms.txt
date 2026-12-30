@@ -1,0 +1,27 @@
+# ace-gui
+
+> Host-side GUI for Anycubic Color Engine (ACE) multi-color units — one tool for both ACE Pro (Gen1) and ACE 2 Pro (Gen2).
+
+ace-gui is a single-file Tkinter GUI that controls and debugs ACE multi-color units over the serial port. It supports two generations with different protocols, switches behavior automatically, and logs raw frames with structured decoding.
+
+## Files
+
+- [acepro_gui.py](acepro_gui.py): The entire tool (single file). Includes CRC, frame parsers, protobuf wire-format codec, and the Tkinter UI.
+
+## Protocol summary
+
+- ACE Pro (Gen1): JSON frame, 115200 baud.
+- ACE 2 Pro (Gen2): protobuf frame (`FF AA + FLAG + SEQ(2 LE) + CMD + LEN + PAYLOAD + crc16 + FE`), 230400 baud, RS-485 via CH343.
+- Shared CRC: CRC-16/MCRF4XX (poly 0x8408, reflected, init 0xFFFF).
+
+## Usage
+
+```bash
+pip install pyserial
+python3 acepro_gui.py [--port COM7] [--proto ace1|ace2]
+```
+
+## Links
+
+- [GitHub](https://github.com/VoxelFab): Source organization.
+- [Website](https://voxelfab.cc): Official site.
